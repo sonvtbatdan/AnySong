@@ -1,0 +1,20 @@
+{
+  "id": "anysong",
+  "name": "AnySong (ACE-Step Music)",
+  "tier": "01_workers",
+  "type": "worker",
+  "port": 8877,
+  "health": "http://127.0.0.1:8877/api/health",
+  "start": "backend/.venv/Scripts/pythonw.exe app_launcher.py --background",
+  "resources": [
+    "GPU_HEAVY"
+  ],
+  "calls": [],
+  "tags": [
+    "worker",
+    "audio",
+    "music",
+    "gpu"
+  ],
+  "desc": "Sáng tác nhạc nền & bài hát AI local bằng ACE-Step 1.5 trên GPU (port 8877)."
+}

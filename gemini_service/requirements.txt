@@ -1,4 +1,3 @@
 pywebview>=6.0.0
-PySide6
-qtpy
 Flask
+# Note: PySide6 and qtpy are only needed if ANYSONG_GEMINI_BACKEND=qt (default uses Edge WebView2)

@@ -112,10 +112,15 @@ class GeminiService:
 
     def _gemini_hwnd(self):
         user32 = ctypes.windll.user32
+        current_pid = os.getpid()
         target = []
 
         @ctypes.WINFUNCTYPE(ctypes.c_bool, ctypes.c_void_p, ctypes.c_void_p)
         def callback(hwnd, _lparam):
+            pid = ctypes.c_ulong()
+            user32.GetWindowThreadProcessId(hwnd, ctypes.byref(pid))
+            if pid.value != current_pid:
+                return True
             buf = ctypes.create_unicode_buffer(256)
             user32.GetWindowTextW(hwnd, buf, 256)
             if buf.value.startswith("Gemini ("):
@@ -211,7 +216,7 @@ def debug_state():
 def ask():
     if not service.logged_in:
         return jsonify({"ok": False, "error": "NOT_LOGGED_IN"}), 409
-    body = request.get_json(force=True) or {}
+    body = request.get_json(force=True, silent=True) or {}
     prompt = (body.get("prompt") or "").strip()
     if not prompt:
         return jsonify({"ok": False, "error": "EMPTY_PROMPT"}), 400
