@@ -158,10 +158,11 @@ def main():
         sys.exit(1)
 
     background = "--background" in sys.argv
+    server_only = "--server-only" in sys.argv
 
     # Prevent duplicate spawns if AnySong is already listening on port 8877.
     if _is_healthy_once(f"{BACKEND_URL}/api/health", timeout=1.0):
-        if not background:
+        if not background and not server_only:
             LOG_DIR.mkdir(exist_ok=True)
             (LOG_DIR / "show_window.flag").write_text("1", encoding="utf-8")
         sys.exit(0)
@@ -178,6 +179,15 @@ def main():
         )
         _kill_all()
         sys.exit(1)
+
+    if server_only:
+        try:
+            threading.Event().wait()
+        except KeyboardInterrupt:
+            pass
+        finally:
+            _kill_all()
+        return
 
     import webview  # noqa: E402
 

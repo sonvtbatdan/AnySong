@@ -5,7 +5,8 @@
   "type": "worker",
   "port": 8877,
   "health": "http://127.0.0.1:8877/api/health",
-  "start": "backend/.venv/Scripts/pythonw.exe app_launcher.py --background",
+  "start": "backend/.venv/Scripts/pythonw.exe app_launcher.py",
+  "embed_cmd": "backend/.venv/Scripts/pythonw.exe app_launcher.py --server-only",
   "resources": [
     "GPU_HEAVY"
   ],
